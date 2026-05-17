@@ -66,7 +66,9 @@
         $btn.prop('disabled', true).text('Saving...');
         $status
             .text('')
-            .removeClass('swpl-save-status--success swpl-save-status--error');
+            .removeClass(
+                'is-visible swpl-save-status--success swpl-save-status--error',
+            );
 
         $.post(
             swplAdmin.ajaxUrl,
@@ -79,27 +81,68 @@
                 if (res.success) {
                     $status
                         .text('✓ Saved ' + res.data.count + ' URL(s).')
-                        .addClass('swpl-save-status--success');
+                        .addClass('swpl-save-status--success is-visible');
                 } else {
                     $status
                         .text('✕ Save failed.')
-                        .addClass('swpl-save-status--error');
+                        .addClass('swpl-save-status--error is-visible');
                 }
             },
         )
             .fail(function () {
                 $status
                     .text('✕ Network error.')
-                    .addClass('swpl-save-status--error');
+                    .addClass('swpl-save-status--error is-visible');
             })
             .always(function () {
                 $btn.prop('disabled', false).text('Save Changes');
                 setTimeout(function () {
-                    $status
-                        .text('')
-                        .removeClass(
-                            'swpl-save-status--success swpl-save-status--error',
-                        );
+                    $status.removeClass(
+                        'is-visible swpl-save-status--success swpl-save-status--error',
+                    );
+                }, 4000);
+            });
+    });
+
+    // ----------------------------------------------------------------
+    // SETTINGS — Save via AJAX
+    // ----------------------------------------------------------------
+    $('#swpl-save-settings').on('click', function () {
+        var $btn = $(this);
+        var $status = $('#swpl-settings-status');
+        var data = $('#swpl-settings-form').serializeArray();
+        data.push({ name: 'action', value: 'swpl_save_settings' });
+        data.push({ name: 'nonce', value: swplAdmin.nonce });
+
+        $btn.prop('disabled', true).text('Saving...');
+        $status
+            .removeClass(
+                'is-visible swpl-save-status--success swpl-save-status--error',
+            )
+            .text('');
+
+        $.post(swplAdmin.ajaxUrl, data, function (res) {
+            if (res.success) {
+                $status
+                    .text('✓ Settings saved.')
+                    .addClass('swpl-save-status--success is-visible');
+            } else {
+                $status
+                    .text('✕ Save failed.')
+                    .addClass('swpl-save-status--error is-visible');
+            }
+        })
+            .fail(function () {
+                $status
+                    .text('✕ Network error.')
+                    .addClass('swpl-save-status--error is-visible');
+            })
+            .always(function () {
+                $btn.prop('disabled', false).text('Save Settings');
+                setTimeout(function () {
+                    $status.removeClass(
+                        'is-visible swpl-save-status--success swpl-save-status--error',
+                    );
                 }, 4000);
             });
     });

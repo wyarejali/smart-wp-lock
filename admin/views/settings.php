@@ -32,13 +32,7 @@
     <div class="wrap swpl-wrap">
         <?php swpl_admin_header( 'Settings' ); ?>
 
-        <?php
-            // Style WP notices
-                settings_errors( 'swpl_settings_group' );
-            ?>
-
-        <form method="post" action="options.php">
-            <?php settings_fields( 'swpl_settings_group' ); ?>
+        <form id="swpl-settings-form" method="post" action="" onsubmit="return false;">
 
             <div class="swpl-grid">
 
@@ -189,7 +183,8 @@
             </div>
 
             <div class="swpl-save-bar">
-                <?php submit_button( 'Save Settings', 'primary', 'submit', false ); ?>
+                <button type="button" id="swpl-save-settings" class="swpl-btn-primary">Save Settings</button>
+                <span id="swpl-settings-status" class="swpl-save-status"></span>
             </div>
         </form>
         <?php swpl_admin_footer(); ?>

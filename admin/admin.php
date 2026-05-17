@@ -186,6 +186,21 @@
         } );
 
         // -------------------------------------------------------------------
+        // AJAX: SAVE SETTINGS
+        // -------------------------------------------------------------------
+        add_action( 'wp_ajax_swpl_save_settings', function () {
+            check_ajax_referer( 'swpl_admin_nonce', 'nonce' );
+            if ( !current_user_can( 'manage_options' ) ) {
+                wp_die( 'Unauthorized', 403 );
+            }
+
+            $input = isset( $_POST[ SWPL_OPTION ] ) ? wp_unslash( (array) $_POST[ SWPL_OPTION ] ) : array();
+            $clean = swpl_sanitize_settings( $input );
+            update_option( SWPL_OPTION, $clean );
+            wp_send_json_success();
+        } );
+
+        // -------------------------------------------------------------------
         // AJAX: CLEAR LOG
         // -------------------------------------------------------------------
         add_action( 'wp_ajax_swpl_clear_log', function () {
