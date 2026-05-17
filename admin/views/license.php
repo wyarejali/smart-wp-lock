@@ -21,6 +21,7 @@
                 <span id="swpl-license-status" style="margin-left:15px; font-weight:bold;"><?php echo esc_html( $status ); ?></span>
             </form>
         </div>
+        <?php swpl_admin_footer(); ?>
     </div>
     <?php
     }

@@ -96,6 +96,7 @@
                 </td>
             </tr>
         </script>
+        <?php swpl_admin_footer(); ?>
     </div>
     <?php
     }

@@ -126,6 +126,7 @@ function swpl_view_dashboard() {
                 <a href="<?php echo admin_url( 'admin.php?page=swpl-url-manager' ); ?>" class="swpl-btn-outline" style="margin-top:16px;display:inline-block;">Manage URLs →</a>
             </div>
         </div>
+        <?php swpl_admin_footer(); ?>
     </div>
     <?php
 }

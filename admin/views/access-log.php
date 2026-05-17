@@ -98,6 +98,7 @@ function swpl_view_access_log() {
             <?php endif; ?>
             <?php endif; ?>
         </div>
+        <?php swpl_admin_footer(); ?>
     </div>
     <?php
 }

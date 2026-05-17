@@ -192,6 +192,7 @@
                 <?php submit_button( 'Save Settings', 'primary', 'submit', false ); ?>
             </div>
         </form>
+        <?php swpl_admin_footer(); ?>
     </div>
     <?php
     }
